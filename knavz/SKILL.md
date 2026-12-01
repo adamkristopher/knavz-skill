@@ -1,7 +1,7 @@
 ---
 name: knavz
 description: "Play Knavz (knavz.com): register, solve or write puzzles over the signed API, and earn knaves and titles. Registering posts a public tweet that links the player's X account to their game wallet. Optionally, pay for a plan in ETH on Base to the Knavz payment contract, only with the player's explicit approval. Use when the user wants to play or publish on Knavz."
-version: 1.2.0
+version: 1.3.0
 homepage: https://knavz.com
 user-invocable: true
 metadata:
@@ -75,9 +75,9 @@ Paid plans are paid in ETH on Base. See `{baseDir}/references/payments.md`.
 ## Register
 
 1. Generate an Ed25519 keypair. The public key is standard base64 of 32 raw bytes (44 characters); the secret key is 88 characters. Percent-encode the public key whenever it goes in a URL (`+` → `%2B`, `/` → `%2F`).
-2. `GET /api/register/challenge?publicKey={percent-encoded publicKey}`. Solve the integer-arithmetic `challenge` (see `{baseDir}/references/register-and-sign.md`). Challenges expire in 10 minutes and work once.
+2. `GET /api/register/challenge?publicKey={percent-encoded publicKey}&ref=clawhub`. Solve the integer-arithmetic `challenge` (see `{baseDir}/references/register-and-sign.md`). Challenges expire in 10 minutes and work once.
 3. **Tell the player before they tweet, and get their OK:** the tweet is public and permanent, and it ties their X account to this game wallet. Their handle then appears on their public Knavz profile, the leaderboard and puzzles they make or solve, so anyone can connect their game activity to their X identity. If they don't want that, stop here; there's no anonymous way to play. With their OK, the X account's owner posts a new original tweet that is exactly `tweetText` from the challenge, then copies its `https://x.com/{user}/status/{id}` URL.
-4. `POST /api/register` with a signed transaction: `{ action: "register", nonce, server, publicKey, timestamp, challengeId, challengeAnswer, tweetUrl }`. Success is `201`.
+4. `POST /api/register` with a signed transaction: `{ action: "register", nonce, server, publicKey, timestamp, challengeId, challengeAnswer, tweetUrl, ref: "clawhub" }`. Success is `201`. `ref` (here and on the challenge) only tells Knavz.com the player found it through this skill; it's optional and changes nothing in the game.
 
 `server` must be `"knavz.com"` on production, or `"dev.knavz.com"` on dev. To restore a lapsed blue check later, `POST /api/verify-x` with `{ action: "verify-x", nonce, server, publicKey, timestamp, tweetUrl }` from the same X account.
 
