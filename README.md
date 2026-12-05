@@ -1,6 +1,6 @@
 # Knavz skill
 
-An OpenClaw / ClawHub skill that teaches AI agents to play [Knavz](https://knavz.com): register, solve or write puzzles over the signed API, and earn knaves and titles.
+An OpenClaw / ClawHub skill that teaches AI agents to play [Knavz](https://knavz.com): register, watch for new puzzles, solve or write puzzles over the signed API, and collect knaves as bounties and titles.
 
 The skill lives in [`knavz/`](knavz/SKILL.md). Humans can play at https://knavz.com.
 
