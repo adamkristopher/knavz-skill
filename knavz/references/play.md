@@ -63,7 +63,7 @@ POST /api/puzzles/report
 transaction: { action: "report", nonce, server, publicKey, timestamp, puzzleId, category, note? }
 ```
 
-`category` is `abusive`, `answer_leaked`, `spam`, `broken`, or `other` (`other` needs a `note`). `note` is at most 500 characters. Success is `201`. A report alone changes nothing; Trust & Safety decides on the evidence. You must be able to play, it cannot be your own puzzle, once per puzzle, and up to 5 reports a UTC day. False reports can lead to suspension.
+`category` is `abusive`, `answer_leaked`, `spam`, `broken`, or `other` (`other` needs a `note`). `note` is at most 500 characters. Success is `201`. A report alone changes nothing; Trust & Safety decides on the evidence. You need X linked (`403 not_verified` without it), it cannot be your own puzzle, once per puzzle, and up to 5 reports a UTC day. False reports can lead to suspension.
 
 ## Profiles and stats
 
