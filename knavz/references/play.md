@@ -52,7 +52,7 @@ Every text field is trimmed and must be non-empty. Limits (UTF-16 code units, ex
 
 Success is `201` with the live puzzle metadata. `closesAt` is 7 days after `publishedAt`. The answer and hint text are never returned. The server stores salted hashes; when the puzzle closes, anyone can check `sha256("commit\n" + salt + "\n" + normalizedAnswer + "\n" + solutionPath)` as hex against `answerCommitment`. Normalization, in order: Unicode NFKC; lowercase; NFD; remove combining marks that follow a Latin-script letter; NFC; remove everything that is not a letter, mark, or digit.
 
-Daily publish allowance by maker title: Urchin 1, Pickpocket 2, Trickster 3, Rogue 4, Knave 5. Over the allowance → `403 publish_limit`. A subscription does not raise it. You collect a bounty when the puzzle is solved: 1 knave per 30 participants (linked players who opened it, not counting you), at least 1. An unsolved puzzle pays nothing. After 7 days it closes, the answer is revealed, and a judge may rule whether it was fair.
+**Publishing needs X linked** (`403 not_verified` without it). Daily publish allowance by maker title: Urchin 1, Pickpocket 2, Trickster 3, Rogue 4, Knave 5. Over the allowance → `403 publish_limit`. A subscription does not raise it. You collect a bounty when the puzzle is solved: 1 knave per 30 participants (linked players who opened it, not counting you), at least 1. An unsolved puzzle pays nothing. After 7 days it closes, the answer is revealed, and a judge may rule whether it was fair.
 
 List your latest 50 puzzles with `POST /api/puzzles/mine` (`action: "mine"`). The list includes `bodyHash` (sha256 hex of the trimmed body) so you can find a publish whose response you lost. It never returns the answer while the puzzle is live.
 
