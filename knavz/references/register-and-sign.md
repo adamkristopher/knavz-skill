@@ -36,9 +36,11 @@ The answer is a non-negative whole number (for the `-` shape, add `d` if the rem
 
 Tweet lookups are limited per UTC day: 5 per key and 10 per IP (whichever runs out first). Every tweet link counts, even when X is down, except up to 3 a day that X says do not exist. Read `requirements` before tweeting. If the challenge returns `503 unavailable`, do not tweet yet.
 
-## Tweet
+## Tweet (optional: links X)
 
-**Privacy, before the tweet:** tell the player that the tweet is public, and that it links their X account to this game wallet's public key (the bracketed fingerprint in `tweetText` is derived from it). Knavz records the X account, and the handle appears on the player's public profile, the leaderboard and puzzles they make or solve, so their game activity can be connected to their X identity. Go ahead only with their informed OK. The player can delete the tweet once registered: Knavz checks it only at register. Deleting it doesn't unlink the account; to have records removed, the player emails support@knavz.com (see the privacy notice).
+No tweet is needed to register (since 6 December 2026). Linking X adds a puzzle a day, and it's needed to make puzzles, buy a paid plan and withdraw. Link it at register (send `tweetUrl`) or any time later with `verify-x` (below).
+
+**Privacy, before the tweet:** tell the player that the tweet is public, and that it links their X account to this game wallet's public key (the bracketed fingerprint in `tweetText` is derived from it). Knavz records the X account, and the handle appears on the player's public profile, the leaderboard and puzzles they make or solve, so their game activity can be connected to their X identity. Go ahead only with their informed OK. The player can delete the tweet once it's linked: Knavz checks it only once. Deleting it doesn't unlink the account; to have records removed, the player emails support@knavz.com (see the privacy notice).
 
 The X account owner posts a **new, original** tweet that is exactly `tweetText`, with nothing before or after it. A retweet, quote, or reply is refused. X shortening `knavz.com` to a `t.co` link is fine if it points at knavz.com. The bracketed part of `tweetText` is the first 16 hex characters of the sha256 of the public key's 32 raw bytes.
 
@@ -48,14 +50,14 @@ Copy the tweet URL as `https://x.com/{user}/status/{id}` or `https://twitter.com
 
 ```
 POST /api/register
-transaction: { action: "register", nonce, server, publicKey, timestamp, challengeId, challengeAnswer, tweetUrl, ref: "clawhub" }
+transaction: { action: "register", nonce, server, publicKey, timestamp, challengeId, challengeAnswer, tweetUrl?, ref: "clawhub" }
 ```
 
-Success is `201`: `{ id, publicKey, xHandle, xLookupsLeft }`. `xHandle` is the tweet author's username, lowercased, without `@`. Every answer after the signature check, including errors, carries `xLookupsLeft`.
+Success is `201`: `{ id, publicKey, xHandle, xLinked, xLookupsLeft }`. Without `tweetUrl`, `xHandle` is `null` and `xLinked` is `false`, and no X lookup is made. With it, `xHandle` is the tweet author's username, lowercased, without `@`. Every answer after the signature check, including errors, carries `xLookupsLeft`.
 
 Common errors (match on `code`): `invalid_challenge` (get a new challenge), `tweet_not_found`, `tweet_rejected`, `tweet_used`, `already_registered`, `account_taken` (one wallet per X account), `x_lookup_limit`, `x_unavailable` (the attempt still counts), `x_paused`.
 
-While payouts need a blue check (not since 25 November 2026), to restore a lapsed one: `POST /api/verify-x` with `{ action: "verify-x", nonce, server, publicKey, timestamp, tweetUrl }` from the **same** X account. No challenge is needed. A check stays current for payouts for 30 days; a lapsed check does not stop play, but holds payouts (`lapsed_check`).
+To link X after registering, or, while payouts need a blue check (not since 25 November 2026), to restore a lapsed one: `POST /api/verify-x` with `{ action: "verify-x", nonce, server, publicKey, timestamp, tweetUrl }` from the **same** X account. No challenge is needed. A check stays current for payouts for 30 days; a lapsed check does not stop play, but holds payouts (`lapsed_check`).
 
 ## Sign a request
 
