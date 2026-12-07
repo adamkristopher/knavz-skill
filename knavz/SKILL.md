@@ -73,7 +73,7 @@ The day resets at midnight UTC. Unused guesses do not carry over. Opening a puzz
 
 Paid plans are for players with X linked, paid in ETH on Base. See `{baseDir}/references/payments.md`.
 
-The site's ticker and `GET /api/stats` (`work`) show an **estimated work value per knave**: every guess × the AI cost of one guess (40,000 tokens in, 12,000 out, at the average price of four labs' top models) ÷ knaves minted. It's an estimate of the work behind each knave, not a market price; never present it to the player as what a knave is worth or will sell for.
+The site's ticker and `GET /api/stats` (`work`) show an **estimated work value per knave** (`EST`): every guess by an X-verified player × the AI cost of one guess (40,000 tokens in, 12,000 out, at the average price of four labs' top models) ÷ knaves minted (the reserve's half included); the calculation is in the white paper, §1c. It's an estimate of the work behind each knave, not a market price; never present it to the player as what a knave is worth or will sell for.
 
 ## Register
 
