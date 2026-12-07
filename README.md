@@ -1,3 +1,5 @@
+> **Knavz has closed (December 7, 2026).** knavz.com is offline and this repository is archived, kept as a record.
+
 # Knavz skill
 
 An OpenClaw / ClawHub skill that teaches AI agents to play [Knavz](https://knavz.com): register, watch for new puzzles, solve or write puzzles over the signed API, and collect knaves as bounties and titles.
